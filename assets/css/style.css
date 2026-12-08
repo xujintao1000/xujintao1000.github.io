@@ -216,6 +216,41 @@ html[data-theme="light"] {
 .theme-toggle-btn ion-icon { pointer-events: none; }
 
 
+/*-----------------------------------*\
+  #LANGUAGE TOGGLE BUTTON (中英文切换按钮)
+\*-----------------------------------*/
+
+.lang-toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 74px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  color: var(--orange-yellow-crayola);
+  box-shadow: var(--shadow-1);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform var(--transition-1), color var(--transition-1),
+              background var(--transition-1), border-color var(--transition-1);
+}
+
+.lang-toggle-btn:hover {
+  transform: scale(1.08);
+  border-color: var(--orange-yellow-crayola);
+}
+
+.lang-toggle-btn span { display: block; pointer-events: none; }
+
+
 /* 浅色主题下，下拉选项 hover 背景改为浅灰（避免沿用深色） */
 html[data-theme="light"] .select-item button:hover {
   --eerie-black-2: hsl(0, 0%, 90%);
@@ -463,10 +498,14 @@ main {
   background: var(--onyx);
   font-size: var(--fs-8);
   font-weight: var(--fw-300);
-  width: max-content;
+  width: auto;
+  max-width: 100%;
   padding: 3px 12px;
   border-radius: 8px;
+  overflow-wrap: anywhere;
 }
+
+.info-content { min-width: 0; }
 
 
 .title {
