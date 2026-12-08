@@ -375,6 +375,10 @@ window.SITE_TEXT = {
               right: '计算机工程（AI Minor） | 本科',
               period: '2018 年 9 月 — 2023 年 6 月',
               body: '<b>学院：</b>应用科学与工程学院（Faculty of Applied Science &amp; Engineering）<br><b>部门：</b>电子与计算机工程系（Department of Electrical and Computer Engineering）<br><b>专业：</b>计算机工程（Computer Engineering）（辅修：人工智能工程）<br><b>学位：</b>多伦多大学应用科学学士学位 &amp; 人工智能工程辅修<br><br><b>主修课程：</b>编程语言、数据结构、算法分析、FPGA 单片机、通讯网络、操作系统、数据库、深度学习<br><br><b>描述：</b>世界 QS 排名 Top 20，加拿大排名第一。<br>在校期间我参与了许多软件工程相关项目，例如 SQL 数据库管理、机械手臂指令控制、网络聊天界面、AI 垃圾分类等。这些经历让我的大学生活非常充实，也让我对计算机领域有了更深的理解。<br><br>多伦多大学的电子与计算机工程（ECE）专业是一门卓越的工程学科，为学生提供广泛的学术与研究机会，覆盖电子工程与计算机工程的多个方向。',
+            },
+            {
+              title: "",
+              body: "",
               gallery: [
                 './assets/images/04_certificates/certificate-10.jpg',
                 './assets/images/04_certificates/certificate-80.png'
@@ -419,6 +423,10 @@ window.SITE_TEXT = {
               org: '深圳市锦凌电子有限公司',
               period: '2021 年 6 月 — 2022 年 8 月',
               body: '· 制作并优化公司官网并宣传网站项目（与外包技术团队协作设计与规划官网，并给出一些源代码可实施方案）<br>· 同工程研发团队协作完成自动化办公项目（使用 Python 实现批量加水印到工程图）<br>· 创立市场部门，负责公司各网络平台的数据维护与运营，规划公司的未来布局，实时掌控市场行情，并负责与外界对接的宣传资料的审核与管理',
+            },
+            {
+              title: "",
+              body: "",
               gallery: [
                 './assets/images/03_experience/14_锦凌实习经历/图片1.png',
                 './assets/images/03_experience/14_锦凌实习经历/图片2.png',
