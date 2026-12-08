@@ -2911,3 +2911,16 @@ textarea.form-input::-webkit-resizer { display: none; }
   .dream-event-list { grid-template-columns: 1fr; }
   .map-marker .marker-label { font-size: 16px; }
 }
+
+/* ------------------------------------------------------------------
+ * 竖版头像在窄屏下会被侧栏的折叠高度裁切（avatar_1.png 为 148×205）。
+ * 这里按各断点的头像宽度（80px / 120px）放大侧栏折叠高度，
+ * 保证照片完整显示；展开后的高度仍由 .sidebar.active 控制。
+ * ------------------------------------------------------------------ */
+@media (max-width: 579px) {
+  .sidebar { max-height: 145px; }
+}
+
+@media (min-width: 580px) and (max-width: 1249px) {
+  .sidebar { max-height: 232px; }
+}
