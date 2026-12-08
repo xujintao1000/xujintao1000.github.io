@@ -24,33 +24,33 @@
   /* gradient */
 
   --bg-gradient-onyx: linear-gradient(
-    to bottom right, 
-    hsl(240, 1%, 25%) 3%, 
+    to bottom right,
+    hsl(240, 1%, 25%) 3%,
     hsl(0, 0%, 19%) 97%
   );
   --bg-gradient-jet: linear-gradient(
-    to bottom right, 
-    hsla(240, 1%, 18%, 0.251) 0%, 
+    to bottom right,
+    hsla(240, 1%, 18%, 0.251) 0%,
     hsla(240, 2%, 11%, 0) 100%
   ), hsl(240, 2%, 13%);
   --bg-gradient-yellow-1: linear-gradient(
-    to bottom right, 
-    hsl(45, 100%, 71%) 0%, 
+    to bottom right,
+    hsl(45, 100%, 71%) 0%,
     hsla(36, 100%, 69%, 0) 50%
   );
   --bg-gradient-yellow-2: linear-gradient(
-    135deg, 
-    hsla(45, 100%, 71%, 0.251) 0%, 
+    135deg,
+    hsla(45, 100%, 71%, 0.251) 0%,
     hsla(35, 100%, 68%, 0) 59.86%
   ), hsl(240, 2%, 13%);
   --border-gradient-onyx: linear-gradient(
-    to bottom right, 
-    hsl(0, 0%, 25%) 0%, 
+    to bottom right,
+    hsl(0, 0%, 25%) 0%,
     hsla(0, 0%, 25%, 0) 50%
   );
   --text-gradient-yellow: linear-gradient(
-    to right, 
-    hsl(45, 100%, 72%), 
+    to right,
+    hsl(45, 100%, 72%),
     hsl(35, 100%, 68%)
   );
 
@@ -68,6 +68,9 @@
   --light-gray: hsl(0, 0%, 84%);
   --light-gray-70: hsla(0, 0%, 84%, 0.7);
   --bittersweet-shimmer: hsl(0, 43%, 51%);
+
+  /* navbar 背景（深色模式：半透明深灰） */
+  --navbar-bg: hsla(240, 1%, 17%, 0.75);
 
   /**
    * typography
@@ -95,7 +98,7 @@
   /**
    * shadow
    */
-  
+
   --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
   --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
   --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
@@ -109,6 +112,118 @@
   --transition-1: 0.25s ease;
   --transition-2: 0.5s ease-in-out;
 
+}
+
+
+/*-----------------------------------*\
+  #LIGHT THEME (白天模式)
+  通过覆盖同一组颜色变量实现主题切换，组件规则无需改动
+\*-----------------------------------*/
+
+html[data-theme="light"] {
+
+  /* gradient */
+
+  --bg-gradient-onyx: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 95%) 3%,
+    hsl(0, 0%, 88%) 97%
+  );
+  --bg-gradient-jet: linear-gradient(
+    to bottom right,
+    hsla(0, 0%, 100%, 0.6) 0%,
+    hsla(0, 0%, 100%, 0) 100%
+  ), hsl(0, 0%, 97%);
+  --bg-gradient-yellow-1: linear-gradient(
+    to bottom right,
+    hsl(45, 100%, 71%) 0%,
+    hsla(36, 100%, 69%, 0) 50%
+  );
+  --bg-gradient-yellow-2: linear-gradient(
+    135deg,
+    hsla(45, 100%, 71%, 0.35) 0%,
+    hsla(35, 100%, 68%, 0) 59.86%
+  ), hsl(0, 0%, 97%);
+  --border-gradient-onyx: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 75%) 0%,
+    hsla(0, 0%, 75%, 0) 50%
+  );
+  --text-gradient-yellow: linear-gradient(
+    to right,
+    hsl(40, 85%, 45%),
+    hsl(35, 90%, 40%)
+  );
+
+  /* solid */
+
+  --jet: hsl(0, 0%, 82%);
+  --onyx: hsl(0, 0%, 93%);
+  --eerie-black-1: hsl(0, 0%, 97%);
+  --eerie-black-2: hsl(0, 0%, 100%);
+  --smoky-black: hsl(0, 0%, 94%);
+  --white-1: hsl(0, 0%, 12%);
+  --white-2: hsl(0, 0%, 15%);
+  --light-gray: hsl(0, 0%, 32%);
+  --light-gray-70: hsla(0, 0%, 25%, 0.7);
+  --orange-yellow-crayola: hsl(40, 85%, 48%);
+  --vegas-gold: hsl(40, 60%, 45%);
+  --bittersweet-shimmer: hsl(0, 50%, 48%);
+
+  /* navbar 背景（白天模式：与页面匹配的半透明浅色） */
+  --navbar-bg: hsla(0, 0%, 100%, 0.8);
+
+  /* shadow（浅色下阴影更柔和） */
+
+  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.10);
+  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.10);
+  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.10);
+  --shadow-4: 0 25px 50px hsla(0, 0%, 0%, 0.08);
+  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.10);
+
+}
+
+
+/*-----------------------------------*\
+  #THEME TOGGLE BUTTON (主题切换按钮)
+\*-----------------------------------*/
+
+.theme-toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  color: var(--orange-yellow-crayola);
+  box-shadow: var(--shadow-1);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform var(--transition-1), color var(--transition-1),
+              background var(--transition-1), border-color var(--transition-1);
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.08);
+  border-color: var(--orange-yellow-crayola);
+}
+
+.theme-toggle-btn ion-icon { pointer-events: none; }
+
+
+/* 浅色主题下，下拉选项 hover 背景改为浅灰（避免沿用深色） */
+html[data-theme="light"] .select-item button:hover {
+  --eerie-black-2: hsl(0, 0%, 90%);
+}
+
+/* 浅色主题下，选中文字用深色（背景为金黄） */
+html[data-theme="light"] ::selection {
+  color: hsl(0, 0%, 10%);
 }
 
 
@@ -463,7 +578,7 @@ main {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: hsla(240, 1%, 17%, 0.75);
+  background: var(--navbar-bg);
   backdrop-filter: blur(10px);
   border: 1px solid var(--jet);
   border-radius: 12px 12px 0 0;
@@ -524,7 +639,7 @@ main {
 
 
 /**
- * #service 
+ * #service
  */
 
 .service { margin-bottom: 35px; }
@@ -579,7 +694,7 @@ main {
 }
 
 /**
- * #testimonials 
+ * #testimonials
  */
 
 .testimonials { margin-bottom: 30px; }
@@ -765,7 +880,7 @@ main {
 
 
 /**
- * #clients 
+ * #clients
  */
 
 .clients { margin-bottom: 15px; }
@@ -798,6 +913,23 @@ main {
 
 .clients-item img:hover { filter: grayscale(0); }
 
+/* RESUME 区域图片：固定宽高的缩略图，可点击放大 */
+.clients-item img[certificate-img-src] {
+  width: 200px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--jet);
+  box-shadow: var(--shadow-1);
+  cursor: zoom-in;
+  transition: transform var(--transition-1), box-shadow var(--transition-1);
+}
+
+.clients-item img[certificate-img-src]:hover {
+  transform: scale(1.04);
+  box-shadow: var(--shadow-2);
+}
+
 
 
 
@@ -810,7 +942,7 @@ main {
 
 
 /**
- * education and experience 
+ * education and experience
  */
 
 .timeline { margin-bottom: 30px; }
@@ -873,7 +1005,7 @@ main {
 
 
 /**
- * skills 
+ * skills
  */
 
 .skills-title { margin-bottom: 20px; }
@@ -993,7 +1125,7 @@ main {
   100% { transform: scale(1); }
 }
 
-.project-item > a { width: 100%; }
+.project-item > a { width: 100%; display: flow-root; }
 
 .project-img {
   position: relative;
@@ -1024,9 +1156,8 @@ main {
   z-index: 1;
   transition: var(--transition-1);
 }
-
-.image_display_mode_1::before { 
-  background: hsla(0, 0%, 0%, 0.5); 
+.image_display_mode_1::before {
+  background: hsla(0, 0%, 0%, 0.5);
   content: "";
   position: absolute;
   top: 0;
@@ -1097,6 +1228,8 @@ main {
   color: var(--light-gray-70);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
+  line-height: 1.5;
+  margin-top: 4px;
 }
 
 
@@ -1317,12 +1450,19 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 
   /**
-   * #PORTFOLIO, BLOG 
+   * #PORTFOLIO, BLOG
    */
 
-  .project-img, 
+  .project-img,
   .image_display_mode_1,
   .blog-banner-box { height: auto; }
+
+  /**
+   * 修复：图片懒加载完成后 grid 行高未重算，导致卡片下方文字
+   * （project-title / project-category）溢出被下一行卡片遮挡。
+   * 用 aspect-ratio 固定图片容器高度，使布局在图片加载前后一致。
+   */
+  .project-img { aspect-ratio: 4 / 3; }
 
 }
 
@@ -1683,12 +1823,35 @@ textarea.form-input::-webkit-resizer { display: none; }
     align-items: center;
     gap: 25px;
     padding-left: 5px;
+    padding-bottom: 8px;
     margin-bottom: 30px;
+    /* 窄屏/中等屏幕下内容过多时，改为横向滚动，避免文字溢出页面 */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orange-yellow-crayola) transparent;
   }
+
+  /* 滚动条样式（WebKit） */
+  .filter-list::-webkit-scrollbar { height: 5px; }
+  .filter-list::-webkit-scrollbar-track {
+    background: var(--onyx);
+    border-radius: 5px;
+  }
+  .filter-list::-webkit-scrollbar-thumb {
+    background: var(--orange-yellow-crayola);
+    border-radius: 5px;
+  }
+
+  /* 按钮不换行、不被压缩，保证滚动内容完整 */
+  .filter-item { flex: 0 0 auto; }
 
   .filter-item button {
     color: var(--light-gray);
     font-size: var(--fs-5);
+    white-space: nowrap;
     transition: var(--transition-1);
   }
 
@@ -1712,7 +1875,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     width: max-content;
     margin-left: auto;
   }
-  
+
 }
 
 
@@ -1755,7 +1918,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 
   /**
-   * MAIN 
+   * MAIN
    */
 
   main { margin-bottom: 60px; }
@@ -1954,9 +2117,6 @@ textarea.form-input::-webkit-resizer { display: none; }
   .timeline-text { max-width: 700px; }
 
 }
-
-
-
   /* 模态框样式 */
 .image-modal {
     display:none;
@@ -1968,8 +2128,8 @@ textarea.form-input::-webkit-resizer { display: none; }
     max-height: 90%; /* 限制弹窗最大高度，以防止过大 */
     overflow: auto; /* 如果内容超出弹窗大小，显示滚动条 */
     /* 其他弹窗样式，如背景色、边框等 */
-    background-color: #fff;
-    border: 1px solid #ccc;
+    background-color: var(--eerie-black-2);
+    border: 1px solid var(--jet);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     z-index: 5; /* 确保弹窗显示在其他元素之上 */
 
@@ -2032,4 +2192,683 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 .text-right{
   text-align: right;
+}
+
+
+/*-----------------------------------*\
+  #PROJECT DETAIL (项目图文详情页)
+\*-----------------------------------*/
+
+.project-detail { display: none; }
+
+.project-detail.active {
+  display: block;
+  animation: fade 0.5s ease backwards;
+}
+
+/* 返回按钮 */
+.detail-header { margin-bottom: 18px; }
+
+.detail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--border-gradient-onyx);
+  border: 1px solid var(--jet);
+  color: var(--white-2);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  box-shadow: var(--shadow-1);
+  transition: color var(--transition-1), border-color var(--transition-1),
+              transform var(--transition-1);
+}
+
+.detail-back-btn ion-icon {
+  font-size: 18px;
+  --ionicon-stroke-width: 40px;
+  color: var(--orange-yellow-crayola);
+  pointer-events: none;
+}
+
+.detail-back-btn:hover {
+  color: var(--orange-yellow-crayola);
+  border-color: var(--orange-yellow-crayola);
+  transform: translateX(-3px);
+}
+
+/* 主图 */
+.detail-hero {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--onyx);
+  box-shadow: var(--shadow-1);
+  margin-bottom: 22px;
+}
+
+.detail-hero img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  background: var(--onyx);
+}
+
+/* 文字区 */
+.detail-text { padding: 0 4px; }
+
+.detail-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--border-gradient-onyx);
+  border: 1px solid var(--jet);
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+  text-transform: capitalize;
+}
+
+/* 分类徽标 + 日期 同一行 */
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.detail-meta .detail-badge { margin-bottom: 0; }
+
+.detail-meta time {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+}
+
+.detail-title {
+  margin-bottom: 16px;
+  line-height: 1.35;
+}
+
+.detail-paragraphs p {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.detail-paragraphs p:last-child { margin-bottom: 0; }
+
+/* 详情页内的标签列表（技术点 / 成果） */
+.detail-paragraphs ul {
+  margin: 0 0 14px 0;
+  padding-left: 4px;
+}
+
+.detail-paragraphs li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.75;
+  margin-bottom: 6px;
+}
+
+.detail-paragraphs li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange-yellow-crayola);
+}
+
+/* 响应式：窄屏下主图高度自适应 */
+@media (max-width: 580px) {
+  .detail-hero img { max-height: 50vh; }
+  .detail-title { font-size: var(--fs-3); }
+}
+
+
+/*-----------------------------------*\
+  #RESUME LIGHTBOX (简历图片放大查看)
+\*-----------------------------------*/
+
+.resume-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 24px 24px;
+  /* 背景稍微偏暗，突出图片 */
+  background: hsla(0, 0%, 0%, 0.82);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.resume-lightbox.active {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+}
+
+.resume-lightbox-figure {
+  max-width: 92vw;
+  max-height: 88vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(0.94);
+  transition: transform 0.3s ease;
+}
+
+.resume-lightbox.active .resume-lightbox-figure { transform: scale(1); }
+
+.resume-lightbox-img {
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px hsla(0, 0%, 0%, 0.6);
+}
+
+/* 返回 / 关闭按钮 */
+.resume-lightbox-close {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: hsla(0, 0%, 100%, 0.12);
+  border: 1px solid hsla(0, 0%, 100%, 0.28);
+  color: hsl(0, 0%, 100%);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  cursor: pointer;
+  transition: background var(--transition-1), transform var(--transition-1);
+}
+
+.resume-lightbox-close ion-icon {
+  font-size: 18px;
+  --ionicon-stroke-width: 40px;
+  pointer-events: none;
+}
+
+.resume-lightbox-close:hover {
+  background: hsla(0, 0%, 100%, 0.22);
+  transform: translateX(-3px);
+}
+
+@media (max-width: 580px) {
+  .resume-lightbox-close span { display: none; }
+  .resume-lightbox { padding: 56px 12px 12px; }
+}
+
+
+
+/* ============================================================
+ * 我的理想（My Dreams）
+ * ============================================================ */
+
+.dreams { display: none; }
+.dreams.active { display: block; }
+
+/* 每个栏目的统一外框 */
+.dream-section {
+  position: relative;
+  padding: 22px 12px;
+  margin-bottom: 26px;
+  border-radius: 16px;
+  border: 1px solid var(--jet);
+  background: var(--eerie-black-2);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+/* 「想去的地方」地图容器内边距收窄，让地图更宽 */
+.dream-places .dream-map-wrap {
+  padding: 6px;
+}
+
+/* 栏目头 */
+.dream-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.dream-section-heading { flex: 1; min-width: 0; }
+.dream-section-head .icon-box {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  color: var(--white-2);
+  background: linear-gradient(135deg, var(--orange-yellow-crayola), var(--vegas-gold));
+  box-shadow: var(--shadow-3);
+}
+.dream-section-title { margin-bottom: 4px; }
+.dream-section-sub {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  line-height: 1.5;
+}
+
+/* 折叠/展开按钮（栏目右上角） */
+.dream-section-toggle {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--light-gray-70);
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  cursor: pointer;
+  transition: var(--transition-1);
+}
+.dream-section-toggle:hover {
+  color: var(--vegas-gold);
+  border-color: var(--vegas-gold);
+}
+.dream-section-toggle ion-icon { transition: transform 0.28s ease; }
+
+/* 折叠状态：隐藏栏目主体内容，仅保留头部（图标+标题+描述） */
+.dream-section-body {
+  overflow: hidden;
+  max-height: 3000px;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+.dream-section.is-collapsed .dream-section-body {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.dream-section.is-collapsed .dream-section-toggle ion-icon {
+  transform: rotate(180deg);
+}
+.dream-section.is-collapsed .dream-section-head { margin-bottom: 0; }
+
+/* 各栏目主题色差异 */
+.dream-places { border-top: 3px solid #4ea1ff; }
+.dream-places .icon-box { background: linear-gradient(135deg, #4ea1ff, #2b6cb0); }
+.dream-food { border-top: 3px solid var(--orange-yellow-crayola); }
+.dream-events { border-top: 3px solid #b06cff; }
+.dream-events .icon-box { background: linear-gradient(135deg, #b06cff, #6b2bb0); }
+
+/* ---------- 世界地图 ---------- */
+.dream-map-wrap {
+  position: relative;
+  border-radius: 14px;
+  padding: 10px;
+  background:
+    radial-gradient(circle at 30% 20%, hsla(220, 40%, 30%, 0.35), transparent 60%),
+    var(--onyx);
+  border: 1px solid var(--jet);
+  /* 增加容器高度：地图在其内垂直居中，上下留白更多 */
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dream-map-legend {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 10px;
+  font-size: var(--fs-7);
+  color: var(--light-gray-70);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  display: inline-block;
+}
+.legend-dot.visited { background: linear-gradient(135deg, hsl(40,90%,58%), hsl(28,85%,46%)); box-shadow: 0 0 8px hsla(40,90%,58%,0.7); }
+.legend-dot.not-visited { background: hsl(240, 2%, 30%); }
+.legend-dot.wish { background: transparent; border: 1.5px dashed hsl(0,0%,78%); border-radius: 50%; }
+
+/* 地图容器：完整显示地图，不横向滚动；占满剩余高度 */
+.dream-map {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.dream-map.is-panning { cursor: grabbing; }
+/* 舞台：铺满容器；SVG 绝对定位，由 JS 用 translate+scale 控制位置与缩放 */
+.dream-map-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* 地图 SVG：按高度撑满容器（地图更大），宽度按比例自适应。
+   transform-origin: 0 0 以便用 translate+scale 做平移/缩放 */
+.dream-map-svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  cursor: inherit;
+}
+/* 拖动中禁止过渡，避免卡顿；其余情况平滑 */
+.dream-map:not(.is-panning) .dream-map-svg {
+  transition: transform 0.15s ease-out;
+}
+
+/* 地图缩放/重置控件 */
+.dream-map-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.map-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: hsl(0, 0%, 96%);
+  background: hsla(240, 4%, 14%, 0.9);
+  border: 1px solid hsla(0, 0%, 100%, 0.18);
+  cursor: pointer;
+  transition: var(--transition-1);
+}
+.map-ctrl-btn:hover {
+  color: var(--vegas-gold);
+  border-color: var(--vegas-gold);
+}
+.map-ctrl-btn ion-icon { pointer-events: none; }
+
+/* 操作提示 */
+.dream-map-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 15;
+  font-size: var(--fs-8);
+  color: hsla(0, 0%, 96%, 0.55);
+  pointer-events: none;
+  background: hsla(240, 4%, 12%, 0.55);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* 省份/标记悬停 tooltip */
+.map-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  max-width: 230px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: var(--fs-7);
+  font-weight: 600;
+  line-height: 1.45;
+  color: hsl(0, 0%, 98%);
+  background: hsla(240, 4%, 12%, 0.96);
+  border: 1px solid hsla(0, 0%, 100%, 0.18);
+  box-shadow: 0 4px 14px hsla(0, 0%, 0%, 0.45);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.map-tooltip.active { opacity: 1; transform: translateY(0); }
+.map-tooltip.is-visited {
+  color: hsl(40, 95%, 62%);
+  border-color: hsla(40, 90%, 58%, 0.5);
+}
+.map-tooltip.is-wish {
+  color: hsl(0, 0%, 96%);
+  border-color: hsla(0, 0%, 100%, 0.35);
+}
+/* tooltip 内部结构 */
+.map-tooltip .tip-title { display: block; }
+.map-tooltip .tip-tag {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 0 6px;
+  font-size: var(--fs-8);
+  font-weight: 500;
+  border-radius: 5px;
+  color: hsl(0, 0%, 96%);
+  background: hsla(0, 0%, 100%, 0.14);
+}
+.map-tooltip .tip-desc {
+  display: block;
+  margin-top: 5px;
+  font-size: var(--fs-8);
+  font-weight: 400;
+  color: hsla(0, 0%, 96%, 0.78);
+  white-space: normal;
+}
+/* 省份区块：未去过 = 暗色 */
+.map-province {
+  fill: hsl(240, 2%, 22%);
+  stroke: hsl(240, 2%, 32%);
+  stroke-width: 0.8;
+  transition: fill 0.3s, filter 0.3s;
+}
+.map-province:hover { fill: hsl(240, 2%, 30%); }
+/* 已去过的省份：高亮 */
+.map-province.visited {
+  fill: url(#visitedGradient);
+  stroke: var(--orange-yellow-crayola);
+  stroke-width: 1.2;
+}
+.map-province.visited:hover { filter: brightness(1.2); }
+
+/* 已去过地点标记：金色脉冲 */
+.map-marker { cursor: pointer; outline: none; }
+.visited-marker .marker-halo {
+  fill: var(--orange-yellow-crayola);
+  opacity: 0.35;
+  animation: pulse 2.2s ease-out infinite;
+}
+.visited-marker .marker-dot {
+  fill: var(--orange-yellow-crayola);
+  stroke: hsl(0, 0%, 96%);
+  stroke-width: 1.2;
+  transition: transform 0.2s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.visited-marker:hover .marker-dot,
+.visited-marker:focus .marker-dot { transform: scale(1.6); }
+
+/* 想去地点标记：暗色虚线圆环 */
+.wish-marker .wish-ring {
+  fill: none;
+  stroke: hsl(0, 0%, 78%);
+  stroke-width: 1.4;
+  stroke-dasharray: 2.5 2;
+  opacity: 0.9;
+  transition: transform 0.2s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wish-marker .wish-dot { fill: hsl(0, 0%, 70%); }
+.wish-marker:hover .wish-ring { transform: scale(1.5); }
+
+@keyframes pulse {
+  0%   { r: 5;  opacity: 0.55; }
+  70%  { r: 12; opacity: 0; }
+  100% { r: 12; opacity: 0; }
+}
+
+/* ---------- 已去过地点卡片 ---------- */
+.dream-place-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.dream-place-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--eerie-black-1);
+  border: 1px solid var(--jet);
+  transition: var(--transition-1);
+}
+.dream-place-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange-yellow-crayola);
+  box-shadow: var(--shadow-3);
+}
+.dream-place-card.highlight {
+  border-color: var(--orange-yellow-crayola);
+  box-shadow: 0 0 0 2px var(--orange-yellow-crayola), var(--shadow-3);
+}
+.dream-place-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dream-place-top ion-icon { color: var(--orange-yellow-crayola); font-size: 18px; }
+.dream-place-name { color: var(--white-2); font-size: var(--fs-5); font-weight: 600; }
+.dream-place-tag {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--orange-yellow-crayola);
+  background: hsla(40, 85%, 48%, 0.12);
+  border: 1px solid hsla(40, 85%, 48%, 0.35);
+}
+.dream-place-country { color: var(--light-gray-70); font-size: var(--fs-7); margin: 2px 0 8px; }
+.dream-place-desc { color: var(--light-gray); font-size: var(--fs-7); line-height: 1.6; }
+
+.wishlist-card .dream-place-top ion-icon { color: #ff6b8a; }
+.wishlist-inner { margin-top: 10px; display: grid; gap: 8px; }
+.wishlist-inner li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-7);
+  color: var(--light-gray);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--jet);
+}
+.wishlist-inner li span { color: var(--light-gray-70); }
+
+/* ---------- 美食卡片 ---------- */
+.dream-food-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.dream-food-card {
+  position: relative;
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--eerie-black-1), var(--onyx));
+  border: 1px solid var(--jet);
+  text-align: center;
+  transition: var(--transition-1);
+}
+.dream-food-card:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  border-color: var(--orange-yellow-crayola);
+  box-shadow: var(--shadow-3);
+}
+.dream-food-emoji { font-size: 40px; line-height: 1; margin-bottom: 10px; }
+.dream-food-name { color: var(--white-2); font-size: var(--fs-5); font-weight: 600; margin-bottom: 6px; }
+.dream-food-desc { color: var(--light-gray-70); font-size: var(--fs-7); line-height: 1.5; margin-bottom: 10px; }
+.dream-food-level { color: var(--orange-yellow-crayola); letter-spacing: 2px; font-size: var(--fs-7); }
+
+/* ---------- 活动卡片 ---------- */
+.dream-event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.dream-event-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--eerie-black-1);
+  border: 1px solid var(--jet);
+  border-left: 3px solid #b06cff;
+  transition: var(--transition-1);
+}
+.dream-event-card:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-3);
+  border-left-color: var(--orange-yellow-crayola);
+}
+.dream-event-emoji {
+  font-size: 28px;
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: hsla(270, 60%, 55%, 0.15);
+}
+.dream-event-body { flex: 1; }
+.dream-event-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.dream-event-name { color: var(--white-2); font-size: var(--fs-5); font-weight: 600; }
+.dream-event-when {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #c9a6ff;
+  background: hsla(270, 60%, 55%, 0.15);
+  border: 1px solid hsla(270, 60%, 55%, 0.35);
+  white-space: nowrap;
+}
+.dream-event-desc { color: var(--light-gray-70); font-size: var(--fs-7); line-height: 1.55; }
+
+/* ---------- 窄屏适配 ---------- */
+@media (max-width: 580px) {
+  .dream-section { padding: 16px; }
+  .dream-place-list,
+  .dream-food-list,
+  .dream-event-list { grid-template-columns: 1fr; }
+  .map-marker .marker-label { font-size: 16px; }
 }
