@@ -2370,6 +2370,34 @@ textarea.form-input::-webkit-resizer { display: none; }
   background: var(--orange-yellow-crayola);
 }
 
+/* 详情页行动按钮（例如「开始游戏」） */
+.detail-paragraphs .detail-cta-wrap {
+  margin-top: 24px;
+}
+
+.detail-paragraphs .detail-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 24px;
+  border-radius: 10px;
+  background: var(--orange-yellow-crayola);
+  color: hsl(0, 0%, 10%);
+  font-size: var(--fs-6);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--transition-1), box-shadow var(--transition-1),
+              background var(--transition-1);
+}
+
+.detail-paragraphs .detail-cta:hover {
+  transform: translateY(-2px);
+  background: hsl(40, 90%, 55%);
+  box-shadow: var(--shadow-2);
+}
+
 /* 响应式：窄屏下主图高度自适应 */
 @media (max-width: 580px) {
   .detail-hero img { max-height: 50vh; }

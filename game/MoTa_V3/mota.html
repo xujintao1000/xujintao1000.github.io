@@ -1,0 +1,292 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d13">
+  <meta name="description" content="魔塔 · 五十层 —— 可在线游玩的像素风爬塔 RPG">
+  <title>魔塔 · 五十层</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ============================ 开始界面 ============================ -->
+    <section id="start-screen" class="screen start-screen" aria-label="开始界面">
+      <div class="start-glow start-glow-a"></div>
+      <div class="start-glow start-glow-b"></div>
+      <div class="start-runes" aria-hidden="true"></div>
+
+      <div class="start-content">
+        <div class="logo-block">
+          <span class="logo-kicker">MOTA · FIFTY FLOORS</span>
+          <h1 class="logo">魔塔<span>五十层</span></h1>
+          <p class="logo-sub">像素地牢 · 经典爬塔 · 钥匙与铁门</p>
+        </div>
+
+        <div class="start-cast" aria-hidden="true">
+          <div class="cast-card cast-hero">
+            <img src="assets/hero.png" alt="">
+            <span>勇者</span>
+          </div>
+          <div class="cast-card cast-princess">
+            <img src="assets/princess.png" alt="">
+            <span>公主</span>
+          </div>
+          <div class="cast-card cast-boss">
+            <img src="assets/boss.png" alt="">
+            <span>魔王齐诺</span>
+          </div>
+        </div>
+
+        <p class="start-story">
+          魔王齐诺在高塔之巅设下五十层试炼，囚禁了公主。<br>
+          你在魔塔第一层醒来，身上只剩一把旧剑。向上走，收集钥匙、武器与宝物，
+          在每一次交锋前算清伤害——然后，登顶。
+        </p>
+
+        <div class="difficulty" role="radiogroup" aria-label="选择难度">
+          <button class="difficulty-option" data-difficulty="easy" role="radio" aria-checked="false">
+            <b>休闲</b><span>属性更高 · 受伤 -20%</span>
+          </button>
+          <button class="difficulty-option is-active" data-difficulty="normal" role="radio" aria-checked="true">
+            <b>标准</b><span>经典数值 · 推荐</span>
+          </button>
+          <button class="difficulty-option" data-difficulty="hard" role="radio" aria-checked="false">
+            <b>挑战</b><span>敌人更强 · 容错更低</span>
+          </button>
+        </div>
+
+        <div class="start-actions">
+          <button id="start-btn" class="btn btn-primary btn-large">进入魔塔 <span class="keycap">↵</span></button>
+          <button id="continue-btn" class="btn btn-ghost hidden">继续上次存档</button>
+        </div>
+        <p class="start-hint">方向键 / WASD 移动 · 空格交互 · H 怪物手册 · Shift+S 存档 · L 读档</p>
+        <p class="credit">素材来自 MoTa50Floor 资源包 · 本作为同人练习作品</p>
+      </div>
+    </section>
+
+    <!-- ============================ 游戏界面 ============================ -->
+    <main id="game-screen" class="screen game-screen hidden" aria-label="游戏界面">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-rune">✦</span>
+          <span class="brand-name">魔塔</span>
+          <span class="brand-sub">五十层</span>
+        </div>
+        <div class="floor-badge" id="floor-badge">
+          <span class="floor-label">第</span>
+          <b id="floor-num">0</b>
+          <span class="floor-label">层</span>
+          <i id="floor-name">序章 · 囚牢</i>
+        </div>
+        <nav class="top-actions" aria-label="快捷操作">
+          <button class="icon-btn" id="btn-book" title="怪物手册 (H)" aria-label="怪物手册">册</button>
+          <button class="icon-btn" id="btn-help" title="操作说明" aria-label="操作说明">?</button>
+          <button class="icon-btn" id="btn-save" title="存档 (Shift+S)" aria-label="存档">存</button>
+          <button class="icon-btn" id="btn-load" title="读档 (L)" aria-label="读档">读</button>
+          <button class="icon-btn" id="btn-sound" title="音效开关" aria-label="音效开关">♪</button>
+          <button class="icon-btn" id="btn-menu" title="菜单" aria-label="菜单">≡</button>
+        </nav>
+      </header>
+
+      <div class="game-layout">
+        <!-- ------------------------- 左侧状态栏 ------------------------- -->
+        <aside class="panel status-panel">
+          <div class="hero-head">
+            <div class="portrait-frame">
+              <canvas id="hero-portrait" width="128" height="128" aria-hidden="true"></canvas>
+              <span class="level-badge" id="level-badge">Lv.1</span>
+            </div>
+            <div class="hero-meta">
+              <h2>无名勇者</h2>
+              <p id="difficulty-label">标准难度</p>
+            </div>
+          </div>
+
+          <div class="hp-block">
+            <div class="hp-label">
+              <span>生命</span>
+              <span id="hp-text">1200 / 1200</span>
+            </div>
+            <div class="bar hp-bar"><i id="hp-fill"></i></div>
+          </div>
+
+          <div class="exp-block">
+            <div class="exp-label"><span>经验</span><span id="exp-text">0 / 50</span></div>
+            <div class="bar exp-bar"><i id="exp-fill"></i></div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-chip stat-atk">
+              <span class="stat-icon">⚔</span>
+              <div><b id="stat-atk">24</b><small>攻击</small></div>
+            </div>
+            <div class="stat-chip stat-def">
+              <span class="stat-icon">🛡</span>
+              <div><b id="stat-def">24</b><small>防御</small></div>
+            </div>
+            <div class="stat-chip stat-gold">
+              <span class="stat-icon">●</span>
+              <div><b id="stat-gold">0</b><small>金币</small></div>
+            </div>
+            <div class="stat-chip stat-floor">
+              <span class="stat-icon">▲</span>
+              <div><b id="stat-progress">0%</b><small>本层净化</small></div>
+            </div>
+          </div>
+
+          <div class="keys-block">
+            <h3 class="panel-title">钥匙</h3>
+            <div class="keys-row">
+              <div class="key-pill"><canvas class="key-icon" data-icon="36" width="32" height="32"></canvas><b id="key-yellow">0</b></div>
+              <div class="key-pill"><canvas class="key-icon" data-icon="37" width="32" height="32"></canvas><b id="key-blue">0</b></div>
+              <div class="key-pill"><canvas class="key-icon" data-icon="38" width="32" height="32"></canvas><b id="key-red">0</b></div>
+              <div class="key-pill key-master"><span class="master-icon">✦</span><b id="key-master">0</b></div>
+            </div>
+          </div>
+
+          <div class="equip-block">
+            <h3 class="panel-title">装备</h3>
+            <div class="equip-row">
+              <div class="equip-slot"><canvas class="equip-icon" id="sword-icon" width="32" height="32"></canvas><div><small>武器</small><b id="sword-name">无</b></div></div>
+              <div class="equip-slot"><canvas class="equip-icon" id="shield-icon" width="32" height="32"></canvas><div><small>防具</small><b id="shield-name">无</b></div></div>
+            </div>
+          </div>
+
+          <div class="floor-progress">
+            <div class="floor-progress-head"><span>楼层探索</span><b id="floor-progress-text">0 / 0</b></div>
+            <div class="bar floor-bar"><i id="floor-fill"></i></div>
+          </div>
+
+          <div class="status-actions">
+            <button id="btn-restart" class="btn btn-ghost btn-small">重新开始</button>
+            <button id="btn-dpad-toggle" class="btn btn-ghost btn-small mobile-only">方向键</button>
+          </div>
+        </aside>
+
+        <!-- ------------------------- 中间地图 ------------------------- -->
+        <section class="stage">
+          <div class="map-frame" id="map-frame">
+            <canvas id="map-canvas" width="528" height="528" aria-label="魔塔地图"></canvas>
+            <div class="map-vignette" aria-hidden="true"></div>
+            <div class="map-corner map-corner-tl" aria-hidden="true"></div>
+            <div class="map-corner map-corner-tr" aria-hidden="true"></div>
+            <div class="map-corner map-corner-bl" aria-hidden="true"></div>
+            <div class="map-corner map-corner-br" aria-hidden="true"></div>
+            <div id="toast" class="toast" role="status" aria-live="polite"></div>
+            <div id="stair-hint" class="stair-hint hidden"></div>
+          </div>
+
+          <div class="map-footer">
+            <div class="map-tip">
+              <span class="tip-key">空格</span>
+              <span id="action-hint">走到怪物旁即可战斗</span>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-item"></i>道具</span>
+              <span><i class="dot dot-monster"></i>怪物</span>
+              <span><i class="dot dot-door"></i>门</span>
+            </div>
+          </div>
+
+          <div class="dpad" id="dpad" aria-label="方向控制">
+            <button class="dpad-btn dpad-up" data-dir="up" aria-label="上">▲</button>
+            <button class="dpad-btn dpad-left" data-dir="left" aria-label="左">◀</button>
+            <button class="dpad-btn dpad-center" data-dir="action" aria-label="交互">✦</button>
+            <button class="dpad-btn dpad-right" data-dir="right" aria-label="右">▶</button>
+            <button class="dpad-btn dpad-down" data-dir="down" aria-label="下">▼</button>
+          </div>
+        </section>
+
+        <!-- ------------------------- 右侧信息栏 ------------------------- -->
+        <aside class="panel side-panel">
+          <section class="side-section">
+            <div class="side-head">
+              <h3 class="panel-title">本层地图</h3>
+              <span class="mini-floor" id="mini-floor">0F</span>
+            </div>
+            <canvas id="minimap" width="132" height="132" class="minimap" aria-label="小地图"></canvas>
+            <div class="intel-row">
+              <div><b id="intel-monsters">0</b><span>怪物</span></div>
+              <div><b id="intel-items">0</b><span>道具</span></div>
+              <div><b id="intel-doors">0</b><span>门</span></div>
+            </div>
+          </section>
+
+          <section class="side-section">
+            <div class="side-head">
+              <h3 class="panel-title">行囊</h3>
+              <button id="btn-inventory-help" class="mini-link" title="使用道具">?</button>
+            </div>
+            <div id="inventory" class="inventory-grid">
+              <p class="empty-note">空</p>
+            </div>
+          </section>
+
+          <section class="side-section side-tips">
+            <h3 class="panel-title">生存守则</h3>
+            <ul>
+              <li>攻击 ≤ 怪物防御时，无法造成伤害。</li>
+              <li>走到上楼/下楼楼梯上，会自动切换楼层。</li>
+              <li>每清空一层怪物，可获得净化奖励。</li>
+              <li>老人会免费治疗，商人出售属性与钥匙。</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ============================ 对话层 ============================ -->
+    <div id="dialogue-layer" class="overlay hidden" role="dialog" aria-modal="true" aria-label="对话">
+      <div class="dialogue-box">
+        <div class="dialogue-portrait">
+          <canvas id="dialogue-portrait" width="128" height="128"></canvas>
+        </div>
+        <div class="dialogue-main">
+          <div class="dialogue-speaker" id="dialogue-speaker">神秘人</div>
+          <p class="dialogue-text" id="dialogue-text"></p>
+          <div class="dialogue-foot">
+            <span class="dialogue-tip">空格 / 点击继续</span>
+            <button id="dialogue-next" class="btn btn-primary btn-small">继续</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ 弹窗层 ============================ -->
+    <div id="modal-layer" class="overlay hidden" role="dialog" aria-modal="true" aria-label="面板">
+      <div class="modal" id="modal">
+        <header class="modal-head">
+          <h2 id="modal-title">面板</h2>
+          <button id="modal-close" class="modal-close" aria-label="关闭">×</button>
+        </header>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ============================ 换层动画 ============================ -->
+    <div id="floor-transition" class="floor-transition" aria-hidden="true">
+      <div class="transition-inner">
+        <span id="transition-floor">1F</span>
+        <small id="transition-name">石塔</small>
+      </div>
+    </div>
+
+    <!-- ============================ 胜利层 ============================ -->
+    <div id="victory-layer" class="overlay victory-layer hidden" role="dialog" aria-modal="true" aria-label="胜利">
+      <div class="victory-card">
+        <div class="victory-stars" aria-hidden="true">✦ ✧ ✦</div>
+        <img src="assets/princess.png" alt="公主" class="victory-princess">
+        <h2>公主获救</h2>
+        <p>魔塔的诅咒消散了。晨光穿过塔顶，照在你们身上。<br>五十层的试炼，终于走到了尽头。</p>
+        <div class="victory-stats" id="victory-stats"></div>
+        <button id="victory-restart" class="btn btn-primary">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

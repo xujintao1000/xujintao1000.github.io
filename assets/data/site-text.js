@@ -161,7 +161,8 @@ window.SITE_TEXT = {
       { key: 'digest80', img: './assets/images/blog-3.jpg', date: '2022-02-23' },
       { key: 'uiInteractions', img: './assets/images/blog-4.jpg', date: '2022-02-23' },
       { key: 'spacing', img: './assets/images/blog-5.jpg', date: '2022-02-23' },
-      { key: 'digest79', img: './assets/images/blog-6.jpg', date: '2022-02-23' }
+      { key: 'digest79', img: './assets/images/blog-6.jpg', date: '2022-02-23' },
+      { key: 'mota', img: './game/MoTa_V3/screenshots/start.png', date: '2026-12-11' }
     ]
   },
 
@@ -861,6 +862,23 @@ window.SITE_TEXT = {
             '作为持续更新系列的一部分。'
           ],
           outcome: '形成持续积累的设计知识库。'
+        },
+        mota: {
+          category: '小游戏',
+          dateText: '2026 年 12 月 11 日',
+          title: '魔塔小游戏',
+          excerpt: '像素风五十层魔塔：自动战斗、钥匙与铁门、装备成长与塔顶决战。点击查看玩法介绍，或直接开始游戏。',
+          intro: '《魔塔 · 五十层》是一个使用原始 MoTa50Floor_v2.0.0 素材制作的网页版魔塔游戏。主角从第一层中下方出发，向上攀登五十层，收集钥匙、武器、盾牌与宝物，在塔顶击败魔王齐诺并救出公主。',
+          points: [
+            '自动战斗：走进怪物格即开战，伤害为「回合数 ×（怪物攻击 − 你的防御）」；攻击不超过怪物防御时无法造成伤害，预计会阵亡的战斗会被拦下。',
+            '钥匙与门：黄门/蓝门/红门消耗对应钥匙；铁门需要 2 把黄钥匙或 1 把万能钥匙；机关门可用蓝钥匙启动，也可以强行推开并损失约 12% 最大生命。',
+            '装备与成长：铁剑在 5 楼、铁盾在 9 楼，之后还有银剑、骑士剑、圣剑、神圣剑与各级盾牌；击败怪物获得经验与金币，升级提升生命上限、攻击与防御。',
+            '楼层净化：第一次清空某层全部怪物时，会获得钥匙、金币、属性与治疗奖励；老人免费治疗并赠送一次祝福，商人出售属性、钥匙与万能钥匙。',
+            '巨兽与终战：15 楼的大乌贼与 35 楼的魔龙是 3×3 的大型敌人；50 楼击败魔王后，走到公主身边即可通关（26 楼的公主只是幻象）。',
+            '操作与难度：方向键 / WASD 移动，空格 / Enter 交互，H 怪物手册，Shift+S 存档，L 读档，Z 撤销，M 音效，Esc 菜单；开始界面可选择休闲、标准、挑战三档难度。'
+          ],
+          outcome: '游戏数据已内嵌，图片按相对路径加载，桌面和手机浏览器都能直接游玩；点击下方按钮即可开始。',
+          link: { href: './game/MoTa_V3/mota.html', label: '开始游戏' }
         }
       }
     },
@@ -1640,6 +1658,23 @@ window.SITE_TEXT = {
             'Part of an ongoing series.'
           ],
           outcome: 'A steadily growing knowledge base of design.'
+        },
+        mota: {
+          category: 'Game',
+          dateText: 'Dec 11, 2026',
+          title: 'Magic Tower Mini-game',
+          excerpt: 'A pixel-art 50-floor magic tower: auto battles, keys and doors, equipment upgrades and a final boss. Read the guide or jump straight into the game.',
+          intro: 'Magic Tower · Fifty Floors is a browser-based remake built with the original MoTa50Floor_v2.0.0 assets. Starting from the lower middle of floor 1, you climb fifty floors, collect keys, weapons, shields and treasures, defeat the demon king Zino at the top and rescue the princess.',
+          points: [
+            'Auto battle: step onto a monster tile to fight. Damage = turns × (monster ATK − your DEF); if your ATK does not exceed the monster DEF, you deal no damage, and fights that would be fatal are blocked.',
+            'Keys and doors: yellow, blue and red doors consume the matching key; iron doors need 2 yellow keys or 1 master key; mechanism doors can be opened with a blue key or forced open at the cost of about 12% max HP.',
+            'Equipment and growth: the iron sword is on floor 5 and the iron shield on floor 9, followed by silver, knight, holy and divine swords and shields; defeating monsters grants EXP and gold, and level-ups raise max HP, ATK and DEF.',
+            'Floor clearing: clearing every monster on a floor for the first time grants keys, gold, stats and healing; the old man heals for free and gives one blessing, while the merchant sells stats, keys and master keys.',
+            'Behemoths and the final battle: the giant squid on floor 15 and the dragon on floor 35 are 3×3 enemies; after defeating the demon king on floor 50, walk to the princess to finish (the princess on floor 26 is an illusion).',
+            'Controls and difficulty: arrow keys / WASD to move, Space / Enter to interact, H for the monster manual, Shift+S to save, L to load, Z to undo, M for sound, Esc for the menu; choose Casual, Standard or Challenge on the start screen.'
+          ],
+          outcome: 'Game data is embedded and images load via relative paths, so it runs in desktop and mobile browsers. Click the button below to play.',
+          link: { href: './game/MoTa_V3/mota.html', label: 'Play the game' }
         }
       }
     },
